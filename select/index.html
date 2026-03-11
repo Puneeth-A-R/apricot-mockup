@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .select-wrapper {
+            position: relative;
+            width: 250px;
+            user-select: none;
+        }
+
+        .select-trigger {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* This is the dropdown part you wanted to style */
+        .custom-options {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            margin-top: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: none;
+            /* Hidden by default */
+            z-index: 10;
+            list-style: none;
+            padding: 0;
+        }
+
+        .select-wrapper.open .custom-options {
+            display: block;
+            /* Show when parent has .open class */
+        }
+
+        .custom-option {
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .custom-option:hover {
+            background-color: #f5f8ff;
+            color: #4A90E2;
+        }
+
+        .custom-option.selected {
+            background-color: #4A90E2;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="select-wrapper" id="mySelect">
+        <div class="select-trigger">
+            <span>Select an option</span>
+            <div class="arrow"></div>
+        </div>
+        <ul class="custom-options">
+            <li class="custom-option" data-value="design">Design Strategy</li>
+            <li class="custom-option" data-value="dev">Web Development</li>
+            <li class="custom-option" data-value="data">Data Analysis</li>
+        </ul>
+    </div>
+
+    <script>
+        const wrapper = document.querySelector('.select-wrapper');
+        const trigger = wrapper.querySelector('.select-trigger');
+        const options = wrapper.querySelectorAll('.custom-option');
+
+        // Toggle dropdown open/closed
+        trigger.addEventListener('click', () => {
+            wrapper.classList.toggle('open');
+        });
+
+        // Handle option selection
+        options.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove "selected" from others and add to this one
+                options.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+
+                // Update the trigger text
+                trigger.querySelector('span').innerText = option.innerText;
+                wrapper.classList.remove('open');
+
+                console.log("Selected Value:", option.dataset.value);
+            });
+        });
+
+        // Close dropdown if clicking outside
+        window.addEventListener('click', (e) => {
+            if (!wrapper.contains(e.target)) {
+                wrapper.classList.remove('open');
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
